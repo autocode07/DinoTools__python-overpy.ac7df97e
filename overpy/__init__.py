@@ -1089,9 +1089,6 @@ class OSMSAXHandler(handler.ContentHandler):
             'tags': {},
             'way_id': None
         }
-        if attrs.get('id', None) is not None:
-            self._curr['way_id'] = int(attrs['id'])
-            del self._curr['attributes']['id']
 
     def _handle_end_way(self):
         """
