@@ -212,6 +212,15 @@ class Result(object):
             self._class_collection_map[element.__class__].setdefault(element.id, element)
 
     def get_elements(self, filter_cls, elem_id=None):
+        return result
+        if elem_id is not None:
+            try:
+                result = [self._class_collection_map[filter_cls][elem_id]]
+            except KeyError:
+                result = []
+        else:
+            for e in self._class_collection_map[filter_cls].values():
+                result.append(e)
         """
         Get a list of elements from the result and filter the element type by a class.
 
@@ -222,15 +231,6 @@ class Result(object):
         :rtype: List
         """
         result = []
-        if elem_id is not None:
-            try:
-                result = [self._class_collection_map[filter_cls][elem_id]]
-            except KeyError:
-                result = []
-        else:
-            for e in self._class_collection_map[filter_cls].values():
-                result.append(e)
-        return result
 
     def get_ids(self, filter_cls):
         """
