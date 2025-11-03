@@ -784,52 +784,6 @@ class Relation(Element):
         return "<overpy.Relation id={}>".format(self.id)
 
     @classmethod
-    def from_json(cls, data, result=None):
-        """
-        Create new Relation element from JSON data
-
-        :param child: Element data from JSON
-        :type child: Dict
-        :param result: The result this element belongs to
-        :type result: overpy.Result
-        :return: New instance of Relation
-        :rtype: overpy.Relation
-        :raises overpy.exception.ElementDataWrongType: If type value of the passed JSON data does not match.
-        """
-        if data.get("type") != cls._type_value:
-            raise exception.ElementDataWrongType(
-                type_expected=cls._type_value,
-                type_provided=data.get("type")
-            )
-
-        tags = data.get("tags", {})
-
-        rel_id = data.get("id")
-
-        members = []
-
-        supported_members = [RelationNode, RelationWay, RelationRelation]
-        for member in data.get("members", []):
-            type_value = member.get("type")
-            for member_cls in supported_members:
-                if member_cls._type_value == type_value:
-                    members.append(
-                        member_cls.from_json(
-                            member,
-                            result=result
-                        )
-                    )
-
-        attributes = {}
-        ignore = ["id", "members", "tags", "type"]
-        for n, v in data.items():
-            if n in ignore:
-                continue
-            attributes[n] = v
-
-        return cls(rel_id=rel_id, attributes=attributes, members=members, tags=tags, result=result)
-
-    @classmethod
     def from_xml(cls, child, result=None):
         """
         Create new way element from XML data
