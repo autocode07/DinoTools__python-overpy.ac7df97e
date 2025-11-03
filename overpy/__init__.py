@@ -830,6 +830,7 @@ class Relation(Element):
         return cls(rel_id=rel_id, attributes=attributes, members=members, tags=tags, result=result)
 
     @classmethod
+    @classmethod
     def from_xml(cls, child, result=None):
         """
         Create new way element from XML data
@@ -852,7 +853,6 @@ class Relation(Element):
         tags = {}
         members = []
 
-        supported_members = [RelationNode, RelationWay, RelationRelation]
         for sub_child in child:
             if sub_child.tag.lower() == "tag":
                 name = sub_child.attrib.get("k")
@@ -860,16 +860,19 @@ class Relation(Element):
                     raise ValueError("Tag without name/key.")
                 value = sub_child.attrib.get("v")
                 tags[name] = value
-            if sub_child.tag.lower() == "member":
-                type_value = sub_child.attrib.get("type")
-                for member_cls in supported_members:
-                    if member_cls._type_value == type_value:
-                        members.append(
-                            member_cls.from_xml(
-                                sub_child,
-                                result=result
-                            )
-                        )
+            elif sub_child.tag.lower() == "member":
+                ref = sub_child.attrib.get("ref")
+                if ref is not None:
+                    ref = int(ref)
+                role = sub_child.attrib.get("role")
+                member_type = sub_child.attrib.get("type")
+            
+                if member_type == "node":
+                    members.append(RelationNode(ref=ref, role=role, result=result))
+                elif member_type == "way":
+                    members.append(RelationWay(ref=ref, role=role, result=result))
+                elif member_type == "relation":
+                    members.append(RelationRelation(ref=ref, role=role, result=result))
 
         rel_id = child.attrib.get("id")
         if rel_id is not None:
