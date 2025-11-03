@@ -86,10 +86,10 @@ class Overpass(object):
 
         if f.code == 200:
             if PY2:
+                content_type = f.getheader("Content-Type")
+            else:
                 http_info = f.info()
                 content_type = http_info.getheader("content-type")
-            else:
-                content_type = f.getheader("Content-Type")
 
             if content_type == "application/json":
                 return self.parse_json(response)
