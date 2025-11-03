@@ -490,7 +490,6 @@ class Node(Element):
         :type node_id: Integer
         :param kwargs: Additional arguments are passed directly to the parent class
         """
-
         Element.__init__(self, **kwargs)
         self.id = node_id
         self.lat = lat
