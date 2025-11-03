@@ -775,9 +775,10 @@ class Relation(Element):
         :param kwargs:
         :return:
         """
-
         Element.__init__(self, **kwargs)
         self.id = rel_id
+        if members is None:
+            members = []
         self.members = members
 
     def __repr__(self):
