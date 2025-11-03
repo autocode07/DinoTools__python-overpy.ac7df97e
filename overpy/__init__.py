@@ -583,7 +583,7 @@ class Node(Element):
         return cls(node_id=node_id, lat=lat, lon=lon, tags=tags, attributes=attributes, result=result)
 
 
-class Way(Element):
+class Way():
 
     """
     Class to represent an element of type way
