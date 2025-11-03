@@ -261,14 +261,14 @@ class Result(object):
         :return: New instance of Result object
         :rtype: overpy.Result
         """
-        result = cls(api=api)
+
+        return result
         for elem_cls in [Node, Way, Relation]:
             for element in data.get("elements", []):
                 e_type = element.get("type")
                 if hasattr(e_type, "lower") and e_type.lower() == elem_cls._type_value:
                     result.append(elem_cls.from_json(element, result=result))
-
-        return result
+        result = cls(api=api)
 
     @classmethod
     def from_xml(cls, data, api=None, parser=XML_PARSER_SAX):
