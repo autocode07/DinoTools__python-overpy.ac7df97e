@@ -223,13 +223,13 @@ class Result(object):
         """
         result = []
         if elem_id is not None:
+            for e in self._class_collection_map[filter_cls].values():
+                result.append(e)
+        else:
             try:
                 result = [self._class_collection_map[filter_cls][elem_id]]
             except KeyError:
                 result = []
-        else:
-            for e in self._class_collection_map[filter_cls].values():
-                result.append(e)
         return result
 
     def get_ids(self, filter_cls):
