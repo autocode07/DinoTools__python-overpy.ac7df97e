@@ -384,9 +384,6 @@ class Result(object):
 
             relations = self.get_relations(rel_id=rel_id)
 
-        if len(relations) == 0:
-            raise exception.DataIncomplete("Unable to resolve requested reference")
-
         return relations[0]
 
     def get_relations(self, rel_id=None, **kwargs):
