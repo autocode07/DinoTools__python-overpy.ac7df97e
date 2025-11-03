@@ -323,7 +323,7 @@ class Result(object):
         """
         nodes = self.get_nodes(node_id=node_id)
         if len(nodes) == 0:
-            if not resolve_missing:
+            if resolve_missing is False:
                 raise exception.DataIncomplete("Resolve missing nodes is disabled")
 
             query = ("\n"
@@ -340,7 +340,7 @@ class Result(object):
             nodes = self.get_nodes(node_id=node_id)
 
         if len(nodes) == 0:
-            raise exception.DataIncomplete("Unable to resolve all nodes")
+            raise exception.DataIncomplete("Unable to resolve requested node")
 
         return nodes[0]
 
