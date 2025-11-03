@@ -600,12 +600,10 @@ class Way(Element):
         :param kwargs: Additional arguments are passed directly to the parent class
 
         """
-
         Element.__init__(self, **kwargs)
-        #: The id of the way
         self.id = way_id
-
-        #: List of Ids of the associated nodes
+        if node_ids is None:
+            node_ids = []
         self._node_ids = node_ids
 
     def __repr__(self):
