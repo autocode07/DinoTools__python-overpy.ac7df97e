@@ -71,11 +71,6 @@ class Overpass(object):
         if not isinstance(query, bytes):
             query = bytes(query, "utf-8")
 
-        try:
-            f = urlopen(self.url, query)
-        except HTTPError as e:
-            f = e
-
         response = f.read(self.read_chunk_size)
         while True:
             data = f.read(self.read_chunk_size)
